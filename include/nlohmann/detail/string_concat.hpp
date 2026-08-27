@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -21,7 +23,7 @@ namespace detail
 
 inline std::size_t concat_length()
 {
-    return 0;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template<typename... Args>
@@ -33,25 +35,26 @@ inline std::size_t concat_length(const StringType& str, const Args& ... rest);
 template<typename... Args>
 inline std::size_t concat_length(const char /*c*/, const Args& ... rest)
 {
-    return 1 + concat_length(rest...);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template<typename... Args>
 inline std::size_t concat_length(const char* cstr, const Args& ... rest)
 {
-    // cppcheck-suppress ignoredReturnValue
-    return ::strlen(cstr) + concat_length(rest...);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template<typename StringType, typename... Args>
 inline std::size_t concat_length(const StringType& str, const Args& ... rest)
 {
-    return str.size() + concat_length(rest...);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template<typename OutStringType>
 inline void concat_into(OutStringType& /*out*/)
-{}
+{
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 template<typename StringType, typename Arg>
 using string_can_append = decltype(std::declval<StringType&>().append(std::declval < Arg && > ()));
@@ -99,8 +102,7 @@ template<typename OutStringType, typename Arg, typename... Args,
          enable_if_t<detect_string_can_append<OutStringType, Arg>::value, int> = 0>
 inline void concat_into(OutStringType& out, Arg && arg, Args && ... rest)
 {
-    out.append(std::forward<Arg>(arg));
-    concat_into(out, std::forward<Args>(rest)...);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template < typename OutStringType, typename Arg, typename... Args,
@@ -108,8 +110,7 @@ template < typename OutStringType, typename Arg, typename... Args,
                          && detect_string_can_append_op<OutStringType, Arg>::value, int > >
 inline void concat_into(OutStringType& out, Arg&& arg, Args&& ... rest)
 {
-    out += std::forward<Arg>(arg);
-    concat_into(out, std::forward<Args>(rest)...);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template < typename OutStringType, typename Arg, typename... Args,
@@ -118,8 +119,7 @@ template < typename OutStringType, typename Arg, typename... Args,
                          && detect_string_can_append_iter<OutStringType, Arg>::value, int > >
 inline void concat_into(OutStringType& out, const Arg& arg, Args&& ... rest)
 {
-    out.append(arg.begin(), arg.end());
-    concat_into(out, std::forward<Args>(rest)...);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template < typename OutStringType, typename Arg, typename... Args,
@@ -129,17 +129,13 @@ template < typename OutStringType, typename Arg, typename... Args,
                          && detect_string_can_append_data<OutStringType, Arg>::value, int > >
 inline void concat_into(OutStringType& out, const Arg& arg, Args&& ... rest)
 {
-    out.append(arg.data(), arg.size());
-    concat_into(out, std::forward<Args>(rest)...);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template<typename OutStringType = std::string, typename... Args>
 inline OutStringType concat(Args && ... args)
 {
-    OutStringType str;
-    str.reserve(concat_length(args...));
-    concat_into(str, std::forward<Args>(args)...);
-    return str;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 }  // namespace detail

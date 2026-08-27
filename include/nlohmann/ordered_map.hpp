@@ -1,3 +1,4 @@
+#include <cstdlib>
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -43,45 +44,39 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
 
     // Explicit constructors instead of `using Container::Container`
     // otherwise older compilers choke on it (GCC <= 5.5, xcode <= 9.4)
-    ordered_map() noexcept(noexcept(Container())) : Container{} {}
-    explicit ordered_map(const Allocator& alloc) noexcept(noexcept(Container(alloc))) : Container{alloc} {}
+    ordered_map() noexcept(noexcept(Container())) : Container{} {
+    __builtin_trap() /* STUB: not implemented */;
+}
+    explicit ordered_map(const Allocator& alloc) noexcept(noexcept(Container(alloc))) : Container{alloc} {
+    __builtin_trap() /* STUB: not implemented */;
+}
     template <class It>
     ordered_map(It first, It last, const Allocator& alloc = Allocator())
-        : Container{first, last, alloc} {}
+        : Container{first, last, alloc} {
+    __builtin_trap() /* STUB: not implemented */;
+}
     ordered_map(std::initializer_list<value_type> init, const Allocator& alloc = Allocator() )
-        : Container{init, alloc} {}
+        : Container{init, alloc} {
+    __builtin_trap() /* STUB: not implemented */;
+}
     ordered_map(const ordered_map&) = default;
     ordered_map(ordered_map&&) noexcept(std::is_nothrow_move_constructible<Container>::value) = default;
     ~ordered_map() = default;
 
     ordered_map& operator=(const ordered_map& other)
     {
-        if (this != &other)
-        {
-            ordered_map tmp(other);
-            Container::operator=(std::move(static_cast<Container&>(tmp)));
-        }
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     ordered_map& operator=(ordered_map&& other) noexcept(std::is_nothrow_move_assignable<Container>::value)
     {
-        Container::operator=(std::move(static_cast<Container&>(other)));
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     std::pair<iterator, bool> emplace(const key_type& key, T&& t)
     {
-        for (auto it = this->begin(); it != this->end(); ++it)
-        {
-            if (m_compare(it->first, key))
-            {
-                return {it, false};
-            }
-        }
-        Container::emplace_back(key, std::forward<T>(t));
-        return {std::prev(this->end()), true};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<class KeyType, detail::enable_if_t<
                  detail::is_usable_as_key_type<key_compare, key_type, KeyType>::value, int> = 0>
@@ -379,11 +374,8 @@ template <class Key, class T, class IgnoredLess = std::less<Key>,
     template<typename InputIt, typename = require_input_iter<InputIt>>
     void insert(InputIt first, InputIt last)
     {
-        for (auto it = first; it != last; ++it)
-        {
-            insert(*it);
-        }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
 private:
     JSON_NO_UNIQUE_ADDRESS key_compare m_compare = key_compare();

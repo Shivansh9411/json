@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -46,14 +48,14 @@ class primitive_iterator_t
     /// set iterator to a defined beginning
     void set_begin() noexcept
     {
-        m_it = begin_value;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// set iterator to a defined past the end
     void set_end() noexcept
     {
-        m_it = end_value;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// return whether the iterator can be dereferenced
     constexpr bool is_begin() const noexcept
@@ -79,10 +81,8 @@ class primitive_iterator_t
 
     primitive_iterator_t operator+(difference_type n) noexcept
     {
-        auto result = *this;
-        result += n;
-        return result;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     friend constexpr difference_type operator-(primitive_iterator_t lhs, primitive_iterator_t rhs) noexcept
     {
@@ -91,41 +91,33 @@ class primitive_iterator_t
 
     primitive_iterator_t& operator++() noexcept
     {
-        ++m_it;
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     primitive_iterator_t operator++(int)& noexcept // NOLINT(cert-dcl21-cpp)
     {
-        auto result = *this;
-        ++m_it;
-        return result;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     primitive_iterator_t& operator--() noexcept
     {
-        --m_it;
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     primitive_iterator_t operator--(int)& noexcept // NOLINT(cert-dcl21-cpp)
     {
-        auto result = *this;
-        --m_it;
-        return result;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     primitive_iterator_t& operator+=(difference_type n) noexcept
     {
-        m_it += n;
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     primitive_iterator_t& operator-=(difference_type n) noexcept
     {
-        m_it -= n;
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 }  // namespace detail

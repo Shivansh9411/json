@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -31,12 +33,7 @@ template<typename StringType>
 inline void replace_substring(StringType& s, const StringType& f,
                               const StringType& t)
 {
-    JSON_ASSERT(!f.empty());
-    for (auto pos = s.find(f);                // find the first occurrence of f
-            pos != StringType::npos;          // make sure f was found
-            s.replace(pos, f.size(), t),      // replace with t, and
-            pos = s.find(f, pos + t.size()))  // find the next occurrence of f
-    {}
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 /*!
@@ -49,9 +46,7 @@ inline void replace_substring(StringType& s, const StringType& f,
 template<typename StringType>
 inline StringType escape(StringType s)
 {
-    replace_substring(s, StringType{"~"}, StringType{"~0"});
-    replace_substring(s, StringType{"/"}, StringType{"~1"});
-    return s;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 /*!
@@ -64,8 +59,7 @@ inline StringType escape(StringType s)
 template<typename StringType>
 inline void unescape(StringType& s)
 {
-    replace_substring(s, StringType{"~1"}, StringType{"/"});
-    replace_substring(s, StringType{"~0"}, StringType{"~"});
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 }  // namespace detail

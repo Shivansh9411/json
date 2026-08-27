@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -52,78 +54,80 @@ class json_reverse_iterator : public std::reverse_iterator<Base>
 
     /// create reverse iterator from iterator
     explicit json_reverse_iterator(const typename base_iterator::iterator_type& it) noexcept
-        : base_iterator(it) {}
+        : base_iterator(it) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// create reverse iterator from base class
-    explicit json_reverse_iterator(const base_iterator& it) noexcept : base_iterator(it) {}
+    explicit json_reverse_iterator(const base_iterator& it) noexcept : base_iterator(it) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// post-increment (it++)
     json_reverse_iterator operator++(int)& // NOLINT(cert-dcl21-cpp)
     {
-        return static_cast<json_reverse_iterator>(base_iterator::operator++(1));
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// pre-increment (++it)
     json_reverse_iterator& operator++()
     {
-        return static_cast<json_reverse_iterator&>(base_iterator::operator++());
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// post-decrement (it--)
     json_reverse_iterator operator--(int)& // NOLINT(cert-dcl21-cpp)
     {
-        return static_cast<json_reverse_iterator>(base_iterator::operator--(1));
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// pre-decrement (--it)
     json_reverse_iterator& operator--()
     {
-        return static_cast<json_reverse_iterator&>(base_iterator::operator--());
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// add to iterator
     json_reverse_iterator& operator+=(difference_type i)
     {
-        return static_cast<json_reverse_iterator&>(base_iterator::operator+=(i));
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// add to iterator
     json_reverse_iterator operator+(difference_type i) const
     {
-        return static_cast<json_reverse_iterator>(base_iterator::operator+(i));
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// subtract from iterator
     json_reverse_iterator operator-(difference_type i) const
     {
-        return static_cast<json_reverse_iterator>(base_iterator::operator-(i));
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// return difference
     difference_type operator-(const json_reverse_iterator& other) const
     {
-        return base_iterator(*this) - base_iterator(other);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// access to successor
     reference operator[](difference_type n) const
     {
-        return *(this->operator+(n));
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// return the key of an object iterator
     auto key() const -> decltype(std::declval<Base>().key())
     {
-        auto it = --this->base();
-        return it.key();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// return the value of an iterator
     reference value() const
     {
-        auto it = --this->base();
-        return it.operator * ();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 }  // namespace detail

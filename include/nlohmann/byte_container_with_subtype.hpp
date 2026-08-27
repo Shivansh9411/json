@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -28,50 +30,58 @@ class byte_container_with_subtype : public BinaryType
     /// @sa https://json.nlohmann.me/api/byte_container_with_subtype/byte_container_with_subtype/
     byte_container_with_subtype() noexcept(noexcept(container_type()))
         : container_type()
-    {}
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// @sa https://json.nlohmann.me/api/byte_container_with_subtype/byte_container_with_subtype/
     byte_container_with_subtype(const container_type& b) noexcept(noexcept(container_type(b)))
         : container_type(b)
-    {}
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// @sa https://json.nlohmann.me/api/byte_container_with_subtype/byte_container_with_subtype/
     byte_container_with_subtype(container_type&& b) noexcept(noexcept(container_type(std::move(b))))
         : container_type(std::move(b))
-    {}
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// @sa https://json.nlohmann.me/api/byte_container_with_subtype/byte_container_with_subtype/
     byte_container_with_subtype(const container_type& b, subtype_type subtype_) noexcept(noexcept(container_type(b)))
         : container_type(b)
         , m_subtype(subtype_)
         , m_has_subtype(true)
-    {}
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// @sa https://json.nlohmann.me/api/byte_container_with_subtype/byte_container_with_subtype/
     byte_container_with_subtype(container_type&& b, subtype_type subtype_) noexcept(noexcept(container_type(std::move(b))))
         : container_type(std::move(b))
         , m_subtype(subtype_)
         , m_has_subtype(true)
-    {}
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool operator==(const byte_container_with_subtype& rhs) const
     {
-        return std::tie(static_cast<const BinaryType&>(*this), m_subtype, m_has_subtype) ==
-               std::tie(static_cast<const BinaryType&>(rhs), rhs.m_subtype, rhs.m_has_subtype);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool operator!=(const byte_container_with_subtype& rhs) const
     {
-        return !(rhs == *this);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// @brief sets the binary subtype
     /// @sa https://json.nlohmann.me/api/byte_container_with_subtype/set_subtype/
     void set_subtype(subtype_type subtype_) noexcept
     {
-        m_subtype = subtype_;
-        m_has_subtype = true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// @brief return the binary subtype
     /// @sa https://json.nlohmann.me/api/byte_container_with_subtype/subtype/
@@ -91,9 +101,8 @@ class byte_container_with_subtype : public BinaryType
     /// @sa https://json.nlohmann.me/api/byte_container_with_subtype/clear_subtype/
     void clear_subtype() noexcept
     {
-        m_subtype = 0;
-        m_has_subtype = false;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   private:
     subtype_type m_subtype = 0;

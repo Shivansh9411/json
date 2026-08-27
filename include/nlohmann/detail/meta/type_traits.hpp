@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -207,13 +209,13 @@ struct char_traits<unsigned char> : std::char_traits<char>
     // Redefine to_int_type function
     static int_type to_int_type(char_type c) noexcept
     {
-        return static_cast<int_type>(c);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static char_type to_char_type(int_type i) noexcept
     {
-        return static_cast<char_type>(i);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static constexpr int_type eof() noexcept
     {
@@ -231,13 +233,13 @@ struct char_traits<signed char> : std::char_traits<char>
     // Redefine to_int_type function
     static int_type to_int_type(char_type c) noexcept
     {
-        return static_cast<int_type>(c);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static char_type to_char_type(int_type i) noexcept
     {
-        return static_cast<char_type>(i);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     static constexpr int_type eof() noexcept
     {
@@ -784,13 +786,13 @@ struct is_ordered_map
 template < typename T, typename U, enable_if_t < !std::is_same<T, U>::value, int > = 0 >
 T conditional_static_cast(U value)
 {
-    return static_cast<T>(value);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template<typename T, typename U, enable_if_t<std::is_same<T, U>::value, int> = 0>
 T conditional_static_cast(U value)
 {
-    return value;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template<typename... Types>

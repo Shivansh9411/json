@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -20,17 +22,13 @@ namespace detail
 template<typename StringType>
 void int_to_string(StringType& target, std::size_t value)
 {
-    // For ADL
-    using std::to_string;
-    target = to_string(value);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template<typename StringType>
 StringType to_string(std::size_t value)
 {
-    StringType result;
-    int_to_string(result, value);
-    return result;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 }  // namespace detail

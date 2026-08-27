@@ -1,3 +1,4 @@
+#include <stdexcept>
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -285,11 +286,7 @@
 template<typename ExceptionType>
 void templated_json_throw(ExceptionType exception)
 {
-    JSON_THROW(exception);
-
-    /* JSON_THROW(exception) discards exception and aborts - void cast needed to supress
-       compilation error if compiled with -Werror and Wunused-parameter */
-    (void)exception;
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 /*!

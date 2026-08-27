@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -54,8 +56,8 @@ class file_input_adapter
     explicit file_input_adapter(std::FILE* f) noexcept
         : m_file(f)
     {
-        JSON_ASSERT(m_file != nullptr);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // make class move-only
     file_input_adapter(const file_input_adapter&) = delete;
@@ -66,15 +68,15 @@ class file_input_adapter
 
     std::char_traits<char>::int_type get_character() noexcept
     {
-        return std::fgetc(m_file);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // returns the number of characters successfully read
     template<class T>
     std::size_t get_elements(T* dest, std::size_t count = 1)
     {
-        return fread(dest, 1, sizeof(T) * count, m_file);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   private:
     /// the file pointer to read from
@@ -107,7 +109,9 @@ class input_stream_adapter
 
     explicit input_stream_adapter(std::istream& i)
         : is(&i), sb(i.rdbuf())
-    {}
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // deleted because of pointer members
     input_stream_adapter(const input_stream_adapter&) = delete;
@@ -126,25 +130,14 @@ class input_stream_adapter
     // end up as the same value, e.g., 0xFFFFFFFF.
     std::char_traits<char>::int_type get_character()
     {
-        auto res = sb->sbumpc();
-        // set eof manually, as we don't use the istream interface.
-        if (JSON_HEDLEY_UNLIKELY(res == std::char_traits<char>::eof()))
-        {
-            is->clear(is->rdstate() | std::ios::eofbit);
-        }
-        return res;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<class T>
     std::size_t get_elements(T* dest, std::size_t count = 1)
     {
-        auto res = static_cast<std::size_t>(sb->sgetn(reinterpret_cast<char*>(dest), static_cast<std::streamsize>(count * sizeof(T))));
-        if (JSON_HEDLEY_UNLIKELY(res < count * sizeof(T)))
-        {
-            is->clear(is->rdstate() | std::ios::eofbit);
-        }
-        return res;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   private:
     /// the associated input stream
@@ -176,35 +169,28 @@ class iterator_input_adapter
 
     iterator_input_adapter(IteratorType first, SentinelType last)
         : begin(first), current(std::move(first)), end(std::move(last))
-    {}
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     typename char_traits<char_type>::int_type get_character()
     {
-        if (JSON_HEDLEY_LIKELY(current != end))
-        {
-            auto result = char_traits<char_type>::to_int_type(*current);
-            std::advance(current, 1);
-            return result;
-        }
-
-        return char_traits<char_type>::eof();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // number of characters consumed from the input so far
     std::size_t get_consumed_count() const
     {
-        return static_cast<std::size_t>(std::distance(begin, current));
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // append the already-consumed characters in the half-open range
     // [first_index, last_index) to @a out; only valid when supports_seek
     template<typename ContainerType>
     void copy_consumed_range(std::size_t first_index, std::size_t last_index, ContainerType& out) const
     {
-        const auto from = std::next(begin, static_cast<typename std::iterator_traits<IteratorType>::difference_type>(first_index));
-        const auto to = std::next(begin, static_cast<typename std::iterator_traits<IteratorType>::difference_type>(last_index));
-        out.insert(out.end(), from, to);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // Copy up to count * sizeof(T) bytes into dest, returning the number of
     // bytes actually read. For contiguous iterators (e.g. pointers) this is a
@@ -213,8 +199,8 @@ class iterator_input_adapter
     template<class T>
     std::size_t get_elements(T* dest, std::size_t count = 1)
     {
-        return get_elements_impl(dest, count, std::integral_constant<bool, iterator_is_contiguous> {});
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   private:
     // whether IteratorType refers to a contiguous range and therefore supports
@@ -235,49 +221,15 @@ class iterator_input_adapter
     template<class T>
     std::size_t get_elements_impl(T* dest, std::size_t count, std::true_type /*contiguous*/)
     {
-        const std::size_t wanted = count * sizeof(T);
-#if defined(__cpp_lib_concepts) && defined(JSON_HAS_CPP_20)
-        // std::ranges::distance also supports sized sentinels of a different
-        // type (e.g. std::counted_iterator + std::default_sentinel_t)
-        const std::size_t available = static_cast<std::size_t>(std::ranges::distance(current, end)) * sizeof(char_type);
-#else
-        const std::size_t available = static_cast<std::size_t>(std::distance(current, end)) * sizeof(char_type);
-#endif
-        const std::size_t copied = (std::min)(wanted, available);
-        if (JSON_HEDLEY_LIKELY(copied != 0))
-        {
-            // the copy must stay within both buffers: the caller-provided
-            // destination holds `wanted` bytes and the remaining input range
-            // holds `available` bytes, and `copied` is the minimum of the two
-            JSON_ASSERT(copied <= wanted);    // does not overrun the destination
-            JSON_ASSERT(copied <= available); // does not read past the input end
-            // &*current yields the raw address for both raw pointers and
-            // non-pointer contiguous iterators (e.g. std::vector's iterator)
-            std::memcpy(dest, &*current, copied);
-            std::advance(current, static_cast<typename std::iterator_traits<IteratorType>::difference_type>(copied / sizeof(char_type)));
-        }
-        return copied;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // general fallback: copy the range one element at a time
     template<class T>
     std::size_t get_elements_impl(T* dest, std::size_t count, std::false_type /*contiguous*/)
     {
-        auto* ptr = reinterpret_cast<char*>(dest);
-        for (std::size_t read_index = 0; read_index < count * sizeof(T); ++read_index)
-        {
-            if (JSON_HEDLEY_LIKELY(current != end))
-            {
-                ptr[read_index] = static_cast<char>(*current);
-                std::advance(current, 1);
-            }
-            else
-            {
-                return read_index;
-            }
-        }
-        return count * sizeof(T);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     IteratorType begin;
     IteratorType current;
@@ -288,8 +240,8 @@ class iterator_input_adapter
 
     bool empty() const
     {
-        return current == end;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template<typename BaseInputAdapter, size_t T>
@@ -304,53 +256,8 @@ struct wide_string_input_helper<BaseInputAdapter, 4>
                             size_t& utf8_bytes_index,
                             size_t& utf8_bytes_filled)
     {
-        utf8_bytes_index = 0;
-
-        if (JSON_HEDLEY_UNLIKELY(input.empty()))
-        {
-            utf8_bytes[0] = std::char_traits<char>::eof();
-            utf8_bytes_filled = 1;
-        }
-        else
-        {
-            // get the current character
-            const auto wc = input.get_character();
-
-            // UTF-32 to UTF-8 encoding
-            if (wc < 0x80)
-            {
-                utf8_bytes[0] = static_cast<std::char_traits<char>::int_type>(wc);
-                utf8_bytes_filled = 1;
-            }
-            else if (wc <= 0x7FF)
-            {
-                utf8_bytes[0] = static_cast<std::char_traits<char>::int_type>(0xC0u | ((static_cast<unsigned int>(wc) >> 6u) & 0x1Fu));
-                utf8_bytes[1] = static_cast<std::char_traits<char>::int_type>(0x80u | (static_cast<unsigned int>(wc) & 0x3Fu));
-                utf8_bytes_filled = 2;
-            }
-            else if (wc <= 0xFFFF)
-            {
-                utf8_bytes[0] = static_cast<std::char_traits<char>::int_type>(0xE0u | ((static_cast<unsigned int>(wc) >> 12u) & 0x0Fu));
-                utf8_bytes[1] = static_cast<std::char_traits<char>::int_type>(0x80u | ((static_cast<unsigned int>(wc) >> 6u) & 0x3Fu));
-                utf8_bytes[2] = static_cast<std::char_traits<char>::int_type>(0x80u | (static_cast<unsigned int>(wc) & 0x3Fu));
-                utf8_bytes_filled = 3;
-            }
-            else if (wc <= 0x10FFFF)
-            {
-                utf8_bytes[0] = static_cast<std::char_traits<char>::int_type>(0xF0u | ((static_cast<unsigned int>(wc) >> 18u) & 0x07u));
-                utf8_bytes[1] = static_cast<std::char_traits<char>::int_type>(0x80u | ((static_cast<unsigned int>(wc) >> 12u) & 0x3Fu));
-                utf8_bytes[2] = static_cast<std::char_traits<char>::int_type>(0x80u | ((static_cast<unsigned int>(wc) >> 6u) & 0x3Fu));
-                utf8_bytes[3] = static_cast<std::char_traits<char>::int_type>(0x80u | (static_cast<unsigned int>(wc) & 0x3Fu));
-                utf8_bytes_filled = 4;
-            }
-            else
-            {
-                // unknown character
-                utf8_bytes[0] = static_cast<std::char_traits<char>::int_type>(wc);
-                utf8_bytes_filled = 1;
-            }
-        }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 template<typename BaseInputAdapter>
@@ -362,70 +269,8 @@ struct wide_string_input_helper<BaseInputAdapter, 2>
                             size_t& utf8_bytes_index,
                             size_t& utf8_bytes_filled)
     {
-        utf8_bytes_index = 0;
-
-        if (JSON_HEDLEY_UNLIKELY(input.empty()))
-        {
-            utf8_bytes[0] = std::char_traits<char>::eof();
-            utf8_bytes_filled = 1;
-        }
-        else
-        {
-            // get the current character
-            const auto wc = input.get_character();
-
-            // UTF-16 to UTF-8 encoding
-            if (wc < 0x80)
-            {
-                utf8_bytes[0] = static_cast<std::char_traits<char>::int_type>(wc);
-                utf8_bytes_filled = 1;
-            }
-            else if (wc <= 0x7FF)
-            {
-                utf8_bytes[0] = static_cast<std::char_traits<char>::int_type>(0xC0u | ((static_cast<unsigned int>(wc) >> 6u)));
-                utf8_bytes[1] = static_cast<std::char_traits<char>::int_type>(0x80u | (static_cast<unsigned int>(wc) & 0x3Fu));
-                utf8_bytes_filled = 2;
-            }
-            else if (0xD800 > wc || wc >= 0xE000)
-            {
-                utf8_bytes[0] = static_cast<std::char_traits<char>::int_type>(0xE0u | ((static_cast<unsigned int>(wc) >> 12u)));
-                utf8_bytes[1] = static_cast<std::char_traits<char>::int_type>(0x80u | ((static_cast<unsigned int>(wc) >> 6u) & 0x3Fu));
-                utf8_bytes[2] = static_cast<std::char_traits<char>::int_type>(0x80u | (static_cast<unsigned int>(wc) & 0x3Fu));
-                utf8_bytes_filled = 3;
-            }
-            else
-            {
-                // A supplementary code point is a high surrogate (0xD800..0xDBFF)
-                // followed by a low surrogate (0xDC00..0xDFFF). A lone low
-                // surrogate, a high surrogate at the end of the input, or a high
-                // surrogate followed by any other unit is malformed UTF-16. In
-                // that case the offending unit is passed through unchanged so the
-                // UTF-8 decoder rejects it, matching how \uXXXX surrogate escapes
-                // are handled in the lexer.
-                bool valid_pair = false;
-                if (wc <= 0xDBFF && JSON_HEDLEY_UNLIKELY(!input.empty()))
-                {
-                    const auto wc2 = static_cast<unsigned int>(input.get_character());
-                    if (0xDC00 <= wc2 && wc2 <= 0xDFFF)
-                    {
-                        const auto charcode = 0x10000u + (((static_cast<unsigned int>(wc) & 0x3FFu) << 10u) | (wc2 & 0x3FFu));
-                        utf8_bytes[0] = static_cast<std::char_traits<char>::int_type>(0xF0u | (charcode >> 18u));
-                        utf8_bytes[1] = static_cast<std::char_traits<char>::int_type>(0x80u | ((charcode >> 12u) & 0x3Fu));
-                        utf8_bytes[2] = static_cast<std::char_traits<char>::int_type>(0x80u | ((charcode >> 6u) & 0x3Fu));
-                        utf8_bytes[3] = static_cast<std::char_traits<char>::int_type>(0x80u | (charcode & 0x3Fu));
-                        utf8_bytes_filled = 4;
-                        valid_pair = true;
-                    }
-                }
-
-                if (!valid_pair)
-                {
-                    utf8_bytes[0] = static_cast<std::char_traits<char>::int_type>(wc);
-                    utf8_bytes_filled = 1;
-                }
-            }
-        }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 // Wraps another input adapter to convert wide character types into individual bytes.
@@ -436,31 +281,21 @@ class wide_string_input_adapter
     using char_type = char;
 
     wide_string_input_adapter(BaseInputAdapter base)
-        : base_adapter(base) {}
+        : base_adapter(base) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     typename std::char_traits<char>::int_type get_character() noexcept
     {
-        // check if the buffer needs to be filled
-        if (utf8_bytes_index == utf8_bytes_filled)
-        {
-            fill_buffer<sizeof(WideCharType)>();
-
-            JSON_ASSERT(utf8_bytes_filled > 0);
-            JSON_ASSERT(utf8_bytes_index == 0);
-        }
-
-        // use buffer
-        JSON_ASSERT(utf8_bytes_filled > 0);
-        JSON_ASSERT(utf8_bytes_index < utf8_bytes_filled);
-        return utf8_bytes[utf8_bytes_index++];
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // parsing binary with wchar doesn't make sense, but since the parsing mode can be runtime, we need something here
     template<class T>
     JSON_HEDLEY_NO_RETURN std::size_t get_elements(T* /*dest*/, std::size_t /*count*/ = 1)
     {
-        JSON_THROW(parse_error::create(112, 1, "wide string type cannot be interpreted as binary data", nullptr));
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   private:
     BaseInputAdapter base_adapter;
@@ -468,8 +303,8 @@ class wide_string_input_adapter
     template<size_t T>
     void fill_buffer()
     {
-        wide_string_input_helper<BaseInputAdapter, T>::fill_buffer(base_adapter, utf8_bytes, utf8_bytes_index, utf8_bytes_filled);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// a buffer for UTF-8 bytes
     std::array<std::char_traits<char>::int_type, 4> utf8_bytes = {{0, 0, 0, 0}};
@@ -490,8 +325,8 @@ struct iterator_input_adapter_factory
 
     static adapter_type create(IteratorType first, SentinelType last)
     {
-        return adapter_type(std::move(first), std::move(last));
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 // Detection: whether IteratorType and SentinelType can be compared with !=
@@ -562,8 +397,7 @@ template < typename IteratorType, typename SentinelType = IteratorType,
                can_compare_ne<IteratorType, SentinelType>::value >::type >
 typename iterator_input_adapter_factory<IteratorType, SentinelType>::adapter_type input_adapter(IteratorType first, SentinelType last)
 {
-    using factory_type = iterator_input_adapter_factory<IteratorType, SentinelType>;
-    return factory_type::create(first, last);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // Convenience shorthand from container to iterator
@@ -596,7 +430,7 @@ struct container_input_adapter_factory< ContainerType,
 template<typename ContainerType>
 typename container_input_adapter_factory_impl::container_input_adapter_factory<ContainerType>::adapter_type input_adapter(ContainerType&& container)
 {
-    return container_input_adapter_factory_impl::container_input_adapter_factory<ContainerType>::create(std::forward<ContainerType>(container));
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // specialization for std::string
@@ -606,21 +440,17 @@ using string_input_adapter_type = decltype(input_adapter(std::declval<std::strin
 // Special cases with fast paths
 inline file_input_adapter input_adapter(std::FILE* file)
 {
-    if (file == nullptr)
-    {
-        JSON_THROW(parse_error::create(101, 0, "attempting to parse an empty input; check that your input string or stream contains the expected JSON", nullptr));
-    }
-    return file_input_adapter(file);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline input_stream_adapter input_adapter(std::istream& stream)
 {
-    return input_stream_adapter(stream);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 inline input_stream_adapter input_adapter(std::istream&& stream)
 {
-    return input_stream_adapter(stream);
+    __builtin_trap() /* STUB: not implemented */;
 }
 #endif  // JSON_NO_IO
 
@@ -636,19 +466,13 @@ template < typename CharT,
                int >::type = 0 >
 contiguous_bytes_input_adapter input_adapter(CharT b)
 {
-    if (b == nullptr)
-    {
-        JSON_THROW(parse_error::create(101, 0, "attempting to parse an empty input; check that your input string or stream contains the expected JSON", nullptr));
-    }
-    auto length = std::strlen(reinterpret_cast<const char*>(b));
-    const auto* ptr = reinterpret_cast<const char*>(b);
-    return input_adapter(ptr, ptr + length); // cppcheck-suppress[nullPointerArithmeticRedundantCheck]
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 template<typename T, std::size_t N>
 auto input_adapter(T (&array)[N]) -> decltype(input_adapter(array, array + N)) // NOLINT(cppcoreguidelines-avoid-c-arrays,hicpp-avoid-c-arrays,modernize-avoid-c-arrays)
 {
-    return input_adapter(array, array + N);
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 // This class only handles inputs of input_buffer_adapter type.
@@ -664,19 +488,23 @@ class span_input_adapter
                    sizeof(typename std::remove_pointer<CharT>::type) == 1,
                    int >::type = 0 >
     span_input_adapter(CharT b, std::size_t l)
-        : ia(reinterpret_cast<const char*>(b), reinterpret_cast<const char*>(b) + l) {}
+        : ia(reinterpret_cast<const char*>(b), reinterpret_cast<const char*>(b) + l) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<class IteratorType,
              typename std::enable_if<
                  std::is_same<typename iterator_traits<IteratorType>::iterator_category, std::random_access_iterator_tag>::value,
                  int>::type = 0>
     span_input_adapter(IteratorType first, IteratorType last)
-        : ia(input_adapter(first, last)) {}
+        : ia(input_adapter(first, last)) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     contiguous_bytes_input_adapter&& get()
     {
-        return std::move(ia); // NOLINT(hicpp-move-const-arg,performance-move-const-arg)
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   private:
     contiguous_bytes_input_adapter ia;

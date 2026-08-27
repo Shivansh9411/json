@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -181,7 +183,9 @@ class json_sax_dom_parser
     */
     explicit json_sax_dom_parser(BasicJsonType& r, const bool allow_exceptions_ = true, lexer_t* lexer_ = nullptr)
         : root(r), allow_exceptions(allow_exceptions_), m_lexer_ref(lexer_)
-    {}
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // make class move-only
     json_sax_dom_parser(const json_sax_dom_parser&) = delete;
@@ -192,148 +196,70 @@ class json_sax_dom_parser
 
     bool null()
     {
-        handle_value(nullptr);
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool boolean(bool val)
     {
-        handle_value(val);
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool number_integer(number_integer_t val)
     {
-        handle_value(val);
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool number_unsigned(number_unsigned_t val)
     {
-        handle_value(val);
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool number_float(number_float_t val, const string_t& /*unused*/)
     {
-        handle_value(val);
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool string(string_t& val)
     {
-        handle_value(val);
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool binary(binary_t& val)
     {
-        handle_value(std::move(val));
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool start_object(std::size_t len)
     {
-        ref_stack.push_back(handle_value(BasicJsonType::value_t::object));
-
-#if JSON_DIAGNOSTIC_POSITIONS
-        // Manually set the start position of the object here.
-        // Ensure this is after the call to handle_value to ensure correct start position.
-        if (m_lexer_ref)
-        {
-            // Lexer has read the first character of the object, so
-            // subtract 1 from the position to get the correct start position.
-            ref_stack.back()->start_position = m_lexer_ref->get_position() - 1;
-        }
-#endif
-
-        if (JSON_HEDLEY_UNLIKELY(len != detail::unknown_size() && len > ref_stack.back()->max_size()))
-        {
-            JSON_THROW(out_of_range::create(408, concat("excessive object size: ", std::to_string(len)), ref_stack.back()));
-        }
-
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool key(string_t& val)
     {
-        JSON_ASSERT(!ref_stack.empty());
-        JSON_ASSERT(ref_stack.back()->is_object());
-
-        // add null at the given key and store the reference for later
-        object_element = &(ref_stack.back()->m_data.m_value.object->operator[](val));
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool end_object()
     {
-        JSON_ASSERT(!ref_stack.empty());
-        JSON_ASSERT(ref_stack.back()->is_object());
-
-#if JSON_DIAGNOSTIC_POSITIONS
-        if (m_lexer_ref)
-        {
-            // Lexer's position is past the closing brace, so set that as the end position.
-            ref_stack.back()->end_position = m_lexer_ref->get_position();
-        }
-#endif
-
-        ref_stack.back()->set_parents();
-        ref_stack.pop_back();
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool start_array(std::size_t len)
     {
-        ref_stack.push_back(handle_value(BasicJsonType::value_t::array));
-
-#if JSON_DIAGNOSTIC_POSITIONS
-        // Manually set the start position of the array here.
-        // Ensure this is after the call to handle_value to ensure correct start position.
-        if (m_lexer_ref)
-        {
-            ref_stack.back()->start_position = m_lexer_ref->get_position() - 1;
-        }
-#endif
-
-        if (JSON_HEDLEY_UNLIKELY(len != detail::unknown_size() && len > ref_stack.back()->max_size()))
-        {
-            JSON_THROW(out_of_range::create(408, concat("excessive array size: ", std::to_string(len)), ref_stack.back()));
-        }
-
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool end_array()
     {
-        JSON_ASSERT(!ref_stack.empty());
-        JSON_ASSERT(ref_stack.back()->is_array());
-
-#if JSON_DIAGNOSTIC_POSITIONS
-        if (m_lexer_ref)
-        {
-            // Lexer's position is past the closing bracket, so set that as the end position.
-            ref_stack.back()->end_position = m_lexer_ref->get_position();
-        }
-#endif
-
-        ref_stack.back()->set_parents();
-        ref_stack.pop_back();
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<class Exception>
     bool parse_error(std::size_t /*unused*/, const std::string& /*unused*/,
                      const Exception& ex)
     {
-        errored = true;
-        static_cast<void>(ex);
-        if (allow_exceptions)
-        {
-            JSON_THROW(ex);
-        }
-        return false;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     constexpr bool is_errored() const
     {
@@ -420,40 +346,8 @@ class json_sax_dom_parser
     JSON_HEDLEY_RETURNS_NON_NULL
     BasicJsonType* handle_value(Value&& v)
     {
-        if (ref_stack.empty())
-        {
-            root = BasicJsonType(std::forward<Value>(v));
-
-#if JSON_DIAGNOSTIC_POSITIONS
-            handle_diagnostic_positions_for_json_value(root);
-#endif
-
-            return &root;
-        }
-
-        JSON_ASSERT(ref_stack.back()->is_array() || ref_stack.back()->is_object());
-
-        if (ref_stack.back()->is_array())
-        {
-            ref_stack.back()->m_data.m_value.array->emplace_back(std::forward<Value>(v));
-
-#if JSON_DIAGNOSTIC_POSITIONS
-            handle_diagnostic_positions_for_json_value(ref_stack.back()->m_data.m_value.array->back());
-#endif
-
-            return &(ref_stack.back()->m_data.m_value.array->back());
-        }
-
-        JSON_ASSERT(ref_stack.back()->is_object());
-        JSON_ASSERT(object_element);
-        *object_element = BasicJsonType(std::forward<Value>(v));
-
-#if JSON_DIAGNOSTIC_POSITIONS
-        handle_diagnostic_positions_for_json_value(*object_element);
-#endif
-
-        return object_element;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// the parsed JSON value
     BasicJsonType& root;
@@ -488,8 +382,8 @@ class json_sax_dom_callback_parser
                                  lexer_t* lexer_ = nullptr)
         : root(r), callback(std::move(cb)), allow_exceptions(allow_exceptions_), m_lexer_ref(lexer_)
     {
-        keep_stack.push_back(true);
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // make class move-only
     json_sax_dom_callback_parser(const json_sax_dom_callback_parser&) = delete;
@@ -500,235 +394,70 @@ class json_sax_dom_callback_parser
 
     bool null()
     {
-        handle_value(nullptr);
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool boolean(bool val)
     {
-        handle_value(val);
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool number_integer(number_integer_t val)
     {
-        handle_value(val);
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool number_unsigned(number_unsigned_t val)
     {
-        handle_value(val);
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool number_float(number_float_t val, const string_t& /*unused*/)
     {
-        handle_value(val);
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool string(string_t& val)
     {
-        handle_value(val);
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool binary(binary_t& val)
     {
-        handle_value(std::move(val));
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool start_object(std::size_t len)
     {
-        // check callback for object start
-        const bool keep = callback(static_cast<int>(ref_stack.size()), parse_event_t::object_start, discarded);
-        keep_stack.push_back(keep);
-
-        auto val = handle_value(BasicJsonType::value_t::object, true);
-        ref_stack.push_back(val.second);
-
-        if (ref_stack.back())
-        {
-
-#if JSON_DIAGNOSTIC_POSITIONS
-            // Manually set the start position of the object here.
-            // Ensure this is after the call to handle_value to ensure correct start position.
-            if (m_lexer_ref)
-            {
-                // Lexer has read the first character of the object, so
-                // subtract 1 from the position to get the correct start position.
-                ref_stack.back()->start_position = m_lexer_ref->get_position() - 1;
-            }
-#endif
-
-            // check object limit
-            if (JSON_HEDLEY_UNLIKELY(len != detail::unknown_size() && len > ref_stack.back()->max_size()))
-            {
-                JSON_THROW(out_of_range::create(408, concat("excessive object size: ", std::to_string(len)), ref_stack.back()));
-            }
-        }
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool key(string_t& val)
     {
-        BasicJsonType k = BasicJsonType(val);
-
-        // check callback for the key
-        const bool keep = callback(static_cast<int>(ref_stack.size()), parse_event_t::key, k);
-        key_keep_stack.push_back(keep);
-
-        // add discarded value at the given key and store the reference for later
-        if (keep && ref_stack.back())
-        {
-            object_element = &(ref_stack.back()->m_data.m_value.object->operator[](val) = discarded);
-        }
-
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool end_object()
     {
-        if (ref_stack.back())
-        {
-            if (!callback(static_cast<int>(ref_stack.size()) - 1, parse_event_t::object_end, *ref_stack.back()))
-            {
-                // discard object
-                *ref_stack.back() = discarded;
-
-#if JSON_DIAGNOSTIC_POSITIONS
-                // Set start/end positions for discarded object.
-                handle_diagnostic_positions_for_json_value(*ref_stack.back());
-#endif
-            }
-            else
-            {
-
-#if JSON_DIAGNOSTIC_POSITIONS
-                if (m_lexer_ref)
-                {
-                    // Lexer's position is past the closing brace, so set that as the end position.
-                    ref_stack.back()->end_position = m_lexer_ref->get_position();
-                }
-#endif
-
-                ref_stack.back()->set_parents();
-            }
-        }
-
-        JSON_ASSERT(!ref_stack.empty());
-        JSON_ASSERT(!keep_stack.empty());
-        ref_stack.pop_back();
-        keep_stack.pop_back();
-
-        if (!ref_stack.empty() && ref_stack.back() && ref_stack.back()->is_structured())
-        {
-            // remove discarded value
-            for (auto it = ref_stack.back()->begin(); it != ref_stack.back()->end(); ++it)
-            {
-                if (it->is_discarded())
-                {
-                    ref_stack.back()->erase(it);
-                    break;
-                }
-            }
-        }
-
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool start_array(std::size_t len)
     {
-        const bool keep = callback(static_cast<int>(ref_stack.size()), parse_event_t::array_start, discarded);
-        keep_stack.push_back(keep);
-
-        auto val = handle_value(BasicJsonType::value_t::array, true);
-        ref_stack.push_back(val.second);
-
-        if (ref_stack.back())
-        {
-
-#if JSON_DIAGNOSTIC_POSITIONS
-            // Manually set the start position of the array here.
-            // Ensure this is after the call to handle_value to ensure correct start position.
-            if (m_lexer_ref)
-            {
-                // Lexer has read the first character of the array, so
-                // subtract 1 from the position to get the correct start position.
-                ref_stack.back()->start_position = m_lexer_ref->get_position() - 1;
-            }
-#endif
-
-            // check array limit
-            if (JSON_HEDLEY_UNLIKELY(len != detail::unknown_size() && len > ref_stack.back()->max_size()))
-            {
-                JSON_THROW(out_of_range::create(408, concat("excessive array size: ", std::to_string(len)), ref_stack.back()));
-            }
-        }
-
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool end_array()
     {
-        bool keep = true;
-
-        if (ref_stack.back())
-        {
-            keep = callback(static_cast<int>(ref_stack.size()) - 1, parse_event_t::array_end, *ref_stack.back());
-            if (keep)
-            {
-
-#if JSON_DIAGNOSTIC_POSITIONS
-                if (m_lexer_ref)
-                {
-                    // Lexer's position is past the closing bracket, so set that as the end position.
-                    ref_stack.back()->end_position = m_lexer_ref->get_position();
-                }
-#endif
-
-                ref_stack.back()->set_parents();
-            }
-            else
-            {
-                // discard array
-                *ref_stack.back() = discarded;
-
-#if JSON_DIAGNOSTIC_POSITIONS
-                // Set start/end positions for discarded array.
-                handle_diagnostic_positions_for_json_value(*ref_stack.back());
-#endif
-            }
-        }
-
-        JSON_ASSERT(!ref_stack.empty());
-        JSON_ASSERT(!keep_stack.empty());
-        ref_stack.pop_back();
-        keep_stack.pop_back();
-
-        // remove discarded value
-        if (!keep && !ref_stack.empty() && ref_stack.back()->is_array())
-        {
-            ref_stack.back()->m_data.m_value.array->pop_back();
-        }
-
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template<class Exception>
     bool parse_error(std::size_t /*unused*/, const std::string& /*unused*/,
                      const Exception& ex)
     {
-        errored = true;
-        static_cast<void>(ex);
-        if (allow_exceptions)
-        {
-            JSON_THROW(ex);
-        }
-        return false;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     constexpr bool is_errored() const
     {
@@ -819,70 +548,8 @@ class json_sax_dom_callback_parser
     template<typename Value>
     std::pair<bool, BasicJsonType*> handle_value(Value&& v, const bool skip_callback = false)
     {
-        JSON_ASSERT(!keep_stack.empty());
-
-        // do not handle this value if we know it would be added to a discarded
-        // container
-        if (!keep_stack.back())
-        {
-            return {false, nullptr};
-        }
-
-        // create value
-        auto value = BasicJsonType(std::forward<Value>(v));
-
-#if JSON_DIAGNOSTIC_POSITIONS
-        handle_diagnostic_positions_for_json_value(value);
-#endif
-
-        // check callback
-        const bool keep = skip_callback || callback(static_cast<int>(ref_stack.size()), parse_event_t::value, value);
-
-        // do not handle this value if we just learnt it shall be discarded
-        if (!keep)
-        {
-            return {false, nullptr};
-        }
-
-        if (ref_stack.empty())
-        {
-            root = std::move(value);
-            return {true, & root};
-        }
-
-        // skip this value if we already decided to skip the parent
-        // (https://github.com/nlohmann/json/issues/971#issuecomment-413678360)
-        if (!ref_stack.back())
-        {
-            return {false, nullptr};
-        }
-
-        // we now only expect arrays and objects
-        JSON_ASSERT(ref_stack.back()->is_array() || ref_stack.back()->is_object());
-
-        // array
-        if (ref_stack.back()->is_array())
-        {
-            ref_stack.back()->m_data.m_value.array->emplace_back(std::move(value));
-            return {true, & (ref_stack.back()->m_data.m_value.array->back())};
-        }
-
-        // object
-        JSON_ASSERT(ref_stack.back()->is_object());
-        // check if we should store an element for the current key
-        JSON_ASSERT(!key_keep_stack.empty());
-        const bool store_element = key_keep_stack.back();
-        key_keep_stack.pop_back();
-
-        if (!store_element)
-        {
-            return {false, nullptr};
-        }
-
-        JSON_ASSERT(object_element);
-        *object_element = std::move(value);
-        return {true, object_element};
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// the parsed JSON value
     BasicJsonType& root;
@@ -918,68 +585,68 @@ class json_sax_acceptor
 
     bool null()
     {
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool boolean(bool /*unused*/)
     {
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool number_integer(number_integer_t /*unused*/)
     {
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool number_unsigned(number_unsigned_t /*unused*/)
     {
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool number_float(number_float_t /*unused*/, const string_t& /*unused*/)
     {
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool string(string_t& /*unused*/)
     {
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool binary(binary_t& /*unused*/)
     {
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool start_object(std::size_t /*unused*/ = detail::unknown_size())
     {
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool key(string_t& /*unused*/)
     {
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool end_object()
     {
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool start_array(std::size_t /*unused*/ = detail::unknown_size())
     {
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool end_array()
     {
-        return true;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     bool parse_error(std::size_t /*unused*/, const std::string& /*unused*/, const detail::exception& /*unused*/)
     {
-        return false;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 }  // namespace detail

@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -26,22 +28,30 @@ class json_ref
 
     json_ref(value_type&& value)
         : owned_value(std::move(value))
-    {}
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     json_ref(const value_type& value)
         : value_ref(&value)
-    {}
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     json_ref(std::initializer_list<json_ref> init)
         : owned_value(init)
-    {}
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     template <
         class... Args,
         enable_if_t<std::is_constructible<value_type, Args...>::value, int> = 0 >
     json_ref(Args && ... args)
         : owned_value(std::forward<Args>(args)...)
-    {}
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     // class should be movable only
     json_ref(json_ref&&) noexcept = default;
@@ -52,22 +62,18 @@ class json_ref
 
     value_type moved_or_copied() const
     {
-        if (value_ref == nullptr)
-        {
-            return std::move(owned_value);
-        }
-        return *value_ref;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     value_type const& operator*() const
     {
-        return value_ref ? *value_ref : owned_value;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     value_type const* operator->() const
     {
-        return &** this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
   private:
     mutable value_type owned_value = nullptr;

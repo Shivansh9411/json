@@ -1,3 +1,5 @@
+#include <stdexcept>
+#include <cstdlib>
 //     __ _____ _____ _____
 //  __|  |   __|     |   | |  JSON for Modern C++
 // |  |  |__   |  |  | | | |  version 3.12.0
@@ -55,7 +57,9 @@ template<typename IteratorType> class iteration_proxy_value
              && std::is_nothrow_default_constructible<string_type>::value)
         : anchor(std::move(it))
         , array_index(array_index_)
-    {}
+    {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     iteration_proxy_value(iteration_proxy_value const&) = default;
     iteration_proxy_value& operator=(iteration_proxy_value const&) = default;
@@ -71,79 +75,43 @@ template<typename IteratorType> class iteration_proxy_value
     /// dereference operator (needed for range-based for)
     const iteration_proxy_value& operator*() const
     {
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// increment operator (needed for range-based for)
     iteration_proxy_value& operator++()
     {
-        ++anchor;
-        ++array_index;
-
-        return *this;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     iteration_proxy_value operator++(int)& // NOLINT(cert-dcl21-cpp)
     {
-        auto tmp = iteration_proxy_value(anchor, array_index);
-        ++anchor;
-        ++array_index;
-        return tmp;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// equality operator (needed for InputIterator)
     bool operator==(const iteration_proxy_value& o) const
     {
-        return anchor == o.anchor;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// inequality operator (needed for range-based for)
     bool operator!=(const iteration_proxy_value& o) const
     {
-        return anchor != o.anchor;
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// return key of the iterator
     const string_type& key() const
     {
-        JSON_ASSERT(anchor.m_object != nullptr);
-
-        switch (anchor.m_object->type())
-        {
-            // use integer array index as key
-            case value_t::array:
-            {
-                if (array_index != array_index_last)
-                {
-                    int_to_string( array_index_str, array_index );
-                    array_index_last = array_index;
-                }
-                return array_index_str;
-            }
-
-            // use key from the object
-            case value_t::object:
-                return anchor.key();
-
-            // use an empty key for all primitive types
-            case value_t::null:
-            case value_t::string:
-            case value_t::boolean:
-            case value_t::number_integer:
-            case value_t::number_unsigned:
-            case value_t::number_float:
-            case value_t::binary:
-            case value_t::discarded:
-            default:
-                return empty_str;
-        }
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// return value of the iterator
     typename IteratorType::reference value() const
     {
-        return anchor.value();
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 /// proxy class for the items() function
@@ -158,7 +126,9 @@ template<typename IteratorType> class iteration_proxy
 
     /// construct iteration proxy from a container
     explicit iteration_proxy(typename IteratorType::reference cont) noexcept
-        : container(&cont) {}
+        : container(&cont) {
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     iteration_proxy(iteration_proxy const&) = default;
     iteration_proxy& operator=(iteration_proxy const&) = default;
@@ -169,14 +139,14 @@ template<typename IteratorType> class iteration_proxy
     /// return iterator begin (needed for range-based for)
     iteration_proxy_value<IteratorType> begin() const noexcept
     {
-        return iteration_proxy_value<IteratorType>(container->begin());
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 
     /// return iterator end (needed for range-based for)
     iteration_proxy_value<IteratorType> end() const noexcept
     {
-        return iteration_proxy_value<IteratorType>(container->end());
-    }
+    __builtin_trap() /* STUB: not implemented */;
+}
 };
 
 // Structured Bindings Support
@@ -185,7 +155,7 @@ template<typename IteratorType> class iteration_proxy
 template<std::size_t N, typename IteratorType, enable_if_t<N == 0, int> = 0>
 auto get(const nlohmann::detail::iteration_proxy_value<IteratorType>& i) -> decltype(i.key())
 {
-    return i.key();
+    __builtin_trap() /* STUB: not implemented */;
 }
 // Structured Bindings Support
 // For further reference see https://blog.tartanllama.xyz/structured-bindings/
@@ -193,7 +163,7 @@ auto get(const nlohmann::detail::iteration_proxy_value<IteratorType>& i) -> decl
 template<std::size_t N, typename IteratorType, enable_if_t<N == 1, int> = 0>
 auto get(const nlohmann::detail::iteration_proxy_value<IteratorType>& i) -> decltype(i.value())
 {
-    return i.value();
+    __builtin_trap() /* STUB: not implemented */;
 }
 
 }  // namespace detail
